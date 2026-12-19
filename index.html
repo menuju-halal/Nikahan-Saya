@@ -127,7 +127,7 @@
         <h3 id="namaTamu">Tamu Undangan</h3>
       </div>
 
-      <a href="#" id="btnBukaUndangan" class="btn-open">
+      <a href="https://menuju-halal.github.io/Undangan/" id="btnBukaUndangan" class="btn-open">
         <i class="fa-solid fa-envelope-open"></i> Buka Undangan
       </a>
     </div>
@@ -135,9 +135,10 @@
 
   <script>
     // =========================================================================
-    // 1. MASUKKAN URL WEB APP GOOGLE APPS SCRIPT ANDA (Yang sudah ada getJson)
+    // 1. URL SUMBER DATA (GOOGLE APPS SCRIPT) & URL TUJUAN TOMBOL BUKA UNDANGAN
     // =========================================================================
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwGWjzD-RyRqypNakfgcIIU9CNNoD4vLZmnVRmB3Bgm6PgoWMjKGl4tka27oGCJg7po/exec";
+    const INVITATION_URL = "https://menuju-halal.github.io/Undangan/";
 
     // Menangkap nama tamu dari parameter URL ?to=Nama+Tamu
     const urlParams = new URLSearchParams(window.location.search);
@@ -145,7 +146,7 @@
     const namaTamu = toParam ? decodeURIComponent(toParam.replace(/\+/g, ' ')) : 'Tamu Undangan';
     document.getElementById('namaTamu').textContent = namaTamu;
 
-    // Default link tujuan sementara sebelum data terambil
+    // Set link tujuan tombol "Buka Undangan" ke GitHub Pages
     const btn = document.getElementById('btnBukaUndangan');
     function updateButtonLink(baseUrl) {
       if (toParam) {
@@ -155,7 +156,7 @@
         btn.href = baseUrl;
       }
     }
-    updateButtonLink(GAS_WEBAPP_URL);
+    updateButtonLink(INVITATION_URL);
 
     // 2. MENGAMBIL DATA DARI GOOGLE SHEETS SECARA OTOMATIS
     fetch(`${GAS_WEBAPP_URL}?action=getJson`)
@@ -175,11 +176,6 @@
         if (data.cover_foto) {
           document.getElementById('coverBg').style.backgroundImage =
             `linear-gradient(180deg, rgba(20, 46, 38, 0.55) 0%, rgba(16, 38, 31, 0.92) 100%), url('${data.cover_foto}')`;
-        }
-
-        // Sinkronisasi Link Tujuan Tombol "Buka Undangan" (jika diisi di admin)
-        if (data.invitation_url) {
-          updateButtonLink(data.invitation_url);
         }
       })
       .catch(error => {
